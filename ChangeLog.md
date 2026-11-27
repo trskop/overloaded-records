@@ -1,6 +1,22 @@
 # ChangeLog / ReleaseNotes
 
 
+## Version 1.0.0.0
+
+* Close to full rewrite.
+
+* Uses `GHC.Records` as a basis for overloaded records. Support for record
+  updates dropped. (**breaking change**)
+
+* Uses new `GHC.OverloadedLabels.IsLabel` type class definition from
+  `base ≥4.10`. (**breaking change**)
+
+* All code that was based on the original prototype implementation of
+  overloaded record fields has been removed. `LICENSE` updated accordingly.
+
+* Unit tests switched to using `tasty`.
+
+
 ## Version 0.4.2.0
 
 * `Rec` instances for `Eq1`, `Ord1`, `Show1`, `Eq`, `Ord`, and `Show`.
@@ -12,7 +28,7 @@
     * `lns :: WrappedLensLike f s t a b -> (a -> f b) -> s -> f t`
     * `lns' :: WrappedLensLike' f s a -> (a -> f a) -> s -> f s`
 * Allowing fields\/accessors to occur in multiple data constructors by not
-  creating duplicit instances, thanks to
+  creating duplicate instances, thanks to
   [Andy Morris](https://github.com/andy-morris). See
   [pull request #2](https://github.com/trskop/overloaded-records/pull/2).
   (**change**)
@@ -71,8 +87,8 @@
 
 ## Version 0.3.0.0
 
-* Fixed defaultMakeFieldName, which actually behaved correctly only in very few
-  cases. (**bug fix**)
+* Fixed `defaultMakeFieldName`, which actually behaved correctly only in very
+  few cases. (**bug fix**)
 * Added missing `HAVE_OVERLOADED_LABELS` macro, that actually allows us to use
   GHC's `IsLabel` on GHC >8. (**bug fix**)
 * Exposing previously hidden `FromArrow` and `IsFieldAccessor`. (**change**)

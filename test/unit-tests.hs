@@ -1,23 +1,35 @@
-{-# LANGUAGE NoImplicitPrelude #-}
--- |
--- Module:       Main
--- Description:  Tests main
--- Copyright:    (c) 2015, Jan Šipr, Matej Kollár, Peter Trško
--- License:      BSD3
+-- Module:      Main
+-- Description: Unit tests for overloaded-records
+-- Copyright:   (c) 2026 Peter Trško
+-- License:     BSD3
 --
--- Stability:    stable
--- Portability:  NoImplicitPrelude
+-- Maintainer:  peter.trsko@gmail.com
+-- Stability:   experimental
+-- Portability: GHC specific language extensions.
 --
--- Tests main.
-module Main (main)
-    where
+-- __TL;DR__ Unit tests for @overloaded-records@ package.
+module Main
+    ( main
+    )
+  where
 
-import System.IO (IO)
+import System.IO (IO, )
 
-import Test.Framework (defaultMain)
+import Test.Tasty (TestTree, defaultMain, testGroup, )
 
-import TestCase (tests)
+import Tests.Data.OverloadedLabels qualified (tests)
+import Tests.Data.OverloadedRecords qualified (tests)
 
 
 main :: IO ()
-main = defaultMain tests
+main = defaultMain (testGroup "Tests.Data" tests)
+
+tests :: [TestTree]
+tests =
+    [ testGroup "OverloadedLabels"
+        Tests.Data.OverloadedLabels.tests
+
+    , testGroup "OverloadedRecords"
+        Tests.Data.OverloadedRecords.tests
+
+    ]

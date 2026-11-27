@@ -1,0 +1,105 @@
+name: &this overloaded-records
+version: "1.0.0.0"
+synopsis: |
+  Overloaded records and overloaded labels based on current GHC functionality.
+description: |
+  Overloaded records and overloaded labels based on current GHC functionality,
+  namely @OverloadedRecordDot@ and @OverloadedLabels@ language extensions.
+
+  For usage examples see "Data.OverloadedRecords" and "Data.OverloadedLabels"
+  modules.
+
+github: trskop/hs-pkg-config
+license: BSD3
+license-file: LICENSE
+author: Peter Trško
+maintainer: peter.trsko@gmail.com
+copyright: (c) 2014, 2017, 2026 Peter Trško
+category: Data, Development
+
+extra-source-files:
+  - ChangeLog.md
+  - README.md
+
+flags:
+  pedantic:
+    description: Turn on additional warning flags
+    manual: true
+    default: false
+
+default-extensions:
+  - BlockArguments # GHC ≥8.6
+  - ConstraintKinds # GHC ≥7.4
+  - DataKinds # GHC ≥7.4
+  - ExplicitNamespaces # GHC ≥7.6
+  - FlexibleInstances # GHC ≥6.8
+  - ImportQualifiedPost # GHC ≥8.10
+  - InstanceSigs # GHC ≥7.6
+  - MultiParamTypeClasses # GHC ≥6.8
+  - NoImplicitPrelude # GHC ≥6.8
+  - PolyKinds # GHC ≥7.4
+  - ScopedTypeVariables # GHC ≥6.8
+  - StandaloneKindSignatures # GHC ≥8.10
+  - TypeApplications # GHC ≥8.0
+  - TypeFamilies # GHC ≥6.8
+  - TypeOperators # GHC ≥6.8
+
+other-extensions:
+  - MagicHash # GHC ≥6.8
+  - OverloadedLabels # GHC ≥8.0
+  - OverloadedRecordDot # GHC ≥9.2
+  - DerivingStrategies # GHC ≥8.2
+
+dependencies:
+  - base >=4.17 && <5
+  # ^ Base 4.17.0.0 is bundled with GHC 9.4.1. This means that older GHC
+  # versions are no longer supported.
+  #
+  # Version of base cannot go bellow 4.10, which is the first version that
+  # provides required definitions of `IsLabel` and `HasField` type classes.
+
+# All the dependencies that we use with version bounds. This keeps them all
+# consistent by the virtue of sharing.
+_dependencies:
+  - &tagged                       "tagged >=0.8.7 && <1"
+
+  # Testing frameworks and testing specific packages:
+  - &tasty                        "tasty >=1.4 && <2"
+  - &tasty-hunit                  "tasty-hunit >=0.10 && <1"
+
+ghc-options:
+  - "-Wall"
+  - "-Wcompat" # GHC ≥8.0
+  - "-Wimplicit-prelude" # GHC ≥6.8
+  - "-Woperator-whitespace" # GHC ≥9.2
+  - "-Wprepositive-qualified-module" # GHC ≥8.10
+  - "-Wunused-packages" # GHC ≥8.10
+
+when:
+  - condition: flag(pedantic)
+    ghc-options:
+      - "-Werror" # GHC ≥6.8
+
+library:
+  source-dirs: src
+
+  dependencies:
+    - *tagged
+
+  ghc-options:
+    - "-Wmissing-import-lists" # GHC ≥7.0
+
+tests:
+  hs-pkg-config-test:
+    source-dirs: test
+    main: unit-tests.hs
+    dependencies:
+      - *this
+
+      - *tasty
+      - *tasty-hunit
+
+    ghc-options:
+      - "-threaded"
+      - "-rtsopts"
+      - "-with-rtsopts=-N"
