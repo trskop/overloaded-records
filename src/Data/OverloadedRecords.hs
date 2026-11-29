@@ -52,6 +52,8 @@ import GHC.Records (HasField(getField), )
 -- desugaring of /overloaded record dot syntax/ will make use of whatever
 -- @getField@ is in scope.
 
+-- ----------------------------------------------------------------------------
+
 -- $see-also
 --
 -- #see-also#
@@ -77,6 +79,8 @@ import GHC.Records (HasField(getField), )
 --
 -- * [GHC Wiki: overloaded record fields
 --   ](https://gitlab.haskell.org/ghc/ghc/-/wikis/records/overloaded-record-fields)
+
+-- ----------------------------------------------------------------------------
 
 -- | Synonym for a type-level tuple constructor.
 --

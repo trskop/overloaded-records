@@ -78,6 +78,8 @@ import Data.Tagged (Tagged(Tagged), )
 -- desugaring of overloaded label syntax will make use of whatever @fromLabel@
 -- is in scope.
 
+-- ----------------------------------------------------------------------------
+
 -- $see-also
 --
 -- #see-also#
@@ -88,8 +90,13 @@ import Data.Tagged (Tagged(Tagged), )
 -- * [GHC Proposals: Overloaded Record Fields
 --   ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0023-overloaded-record-fields.rst)
 --
+-- * [GHC Proposals: Unrestricted Overloaded Labels
+--   ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0170-unrestricted-overloadedlabels.rst)
+--
 -- * [GHC Wiki: overloaded labels
 --   ](https://gitlab.haskell.org/ghc/ghc/-/wikis/records/overloaded-record-fields/overloaded-labels)
+
+-- ----------------------------------------------------------------------------
 
 -- $lenses
 --
@@ -104,9 +111,13 @@ import Data.Tagged (Tagged(Tagged), )
 -- ](https://hackage-content.haskell.org/package/generic-lens). See its
 -- @Data.Generics.Labels@ module for more information.
 
+-- ----------------------------------------------------------------------------
+
 -- $compatibility
 --
 -- #compatibility#
+--
+-- == IsLabel type class
 --
 -- "GHC.OverloadedLabels" module as well as `IsLabel` type class were first
 -- introduced in @base 4.9@, however, the definition changed in @base 4.10@.
@@ -116,6 +127,30 @@ import Data.Tagged (Tagged(Tagged), )
 -- class IsLabel x a where
 --     fromLabel :: `Proxy#` x -> a
 -- @
+--
+-- #compatibility-syntax#
+--
+-- == Overloaded labels syntax
+--
+-- More permissive use of @OverloadedLabels@ is available since GHC 9.6, any
+-- non-empty double quoted string can be used as a label. The restriction that
+-- the label must be a valid identifier has also been lifted.
+--
+-- Examples of newly allowed syntax:
+--
+-- [Leading capital letters]:
+--     @\#Foo@ equivalant to @`fromLabel` \@\"Foo\"@
+--
+-- [Numeric characters]:
+--     @\#3.14@ equivalent to @`fromLabel` \@\"3.14\"@
+--
+-- [Arbitrary strings]:
+--     @\#\"Hello, World!\"@ equivalent to @`fromLabel` \@\"Hello, World!\"@
+--
+-- For more information see [GHC proposal /Unrestricted Overloaded Labels/
+-- ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0170-unrestricted-overloadedlabels.rst).
+
+-- ----------------------------------------------------------------------------
 
 -- | Allows passing @label@ as a value.
 --

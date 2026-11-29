@@ -10,6 +10,8 @@
 Overloaded records and overloaded labels based on current GHC functionality,
 namely `OverloadedRecordDot` and `OverloadedLabels` language extensions.
 
+Its design is intentionally conservative to avoid future compatibility issues.
+
 
 ## Usage Example
 
@@ -26,6 +28,11 @@ toTriple :: HasFields r ["x" ::: a, "y" ::: a, "z" ::: a] => r -> (a, a, a)
 toTriple r = (r.x, r.y, r.z)
 ```
 
+```
+λ> toTriple (V3 1 2 3)
+(1,2,3)
+```
+
 
 ## License
 
@@ -40,13 +47,20 @@ afraid to contact author using GitHub or by e-mail.
 
 ## Related Work
 
-* [ruin][Hackage: ruin] is a DSL for working with record types that also
-  leverages OverloadedLabels language extension.
-* [vinyl][Hackage: vinyl] provides extensible records for Haskell with lenses
-  using modern GHC features.
+* [generic-lens][Hackage: generic-lens] provides an `IsLabel` instance for
+  field lenses, constructor prisms, and positional lenses (requires GHC 9.6 or
+  higher).
+
+* [ruin][Hackage: ruin] (**last updated in 2016**) is a DSL for working with record
+  types that also leverages `OverloadedLabels` language extension.
+
+* [vinyl][Hackage: vinyl] (**last updated in 2022**) provides extensible records
+  for Haskell with lenses using modern GHC features.
 
 
-
+[Hackage: generic-lens]:
+  https://hackage-content.haskell.org/package/generic-lens
+  "generic-lens package on Hackage"
 [Hackage: overloaded-records]:
   http://hackage.haskell.org/package/overloaded-records
   "overloaded-records package on Hackage"

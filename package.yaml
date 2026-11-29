@@ -96,6 +96,7 @@ tests:
     dependencies:
       - *this
 
+      - *tagged
       - *tasty
       - *tasty-hunit
 

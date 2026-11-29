@@ -23,6 +23,9 @@ import Test.Tasty.HUnit ((@?=), testCase, )
 import Data.OverloadedRecords
 
 
+-- Notes: A lot of these unit tests are actually also checking if code compiles
+-- properly. This is because most of the functionality is on type level.
+
 tests :: [TestTree]
 tests =
     [ testCase "Example (1)" do

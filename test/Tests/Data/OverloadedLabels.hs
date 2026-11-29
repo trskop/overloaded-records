@@ -21,11 +21,15 @@ import Data.String (String, )
 import Data.Word (Word, )
 import Text.Show (Show, )
 
+import Data.Tagged (Tagged(Tagged), )
 import Test.Tasty (TestTree, )
 import Test.Tasty.HUnit ((@?=), testCase, )
 
 import Data.OverloadedLabels
 
+
+-- Notes: A lot of these unit tests are actually also checking if code compiles
+-- properly. This is because most of the functionality is on type level.
 
 tests :: [TestTree]
 tests =
@@ -37,6 +41,12 @@ tests =
 
     , testCase "named" do
         named @String #foo @?= ("foo", X 42)
+
+    , testCase "tagged" do
+        tagged #foo @?= Tagged (X 42)
+
+    , testCase "unLabel" do
+        unLabel #foo @?= X 42
 
     ]
 
