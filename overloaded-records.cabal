@@ -5,7 +5,7 @@ cabal-version: 1.12
 -- see: https://github.com/sol/hpack
 
 name:           overloaded-records
-version:        1.0.0.0
+version:        1.0.1.0
 synopsis:       Overloaded records and overloaded labels based on current GHC functionality.
 description:    Overloaded records and overloaded labels based on current GHC functionality,
                 namely @OverloadedRecordDot@ and @OverloadedLabels@ language extensions.
@@ -17,7 +17,7 @@ homepage:       https://github.com/trskop/hs-pkg-config#readme
 bug-reports:    https://github.com/trskop/hs-pkg-config/issues
 author:         Peter Trško
 maintainer:     peter.trsko@gmail.com
-copyright:      (c) 2014, 2017, 2026 Peter Trško
+copyright:      (c) 2014, 2017, 2024-2026 Peter Trško
 license:        BSD3
 license-file:   LICENSE
 build-type:     Simple
@@ -47,6 +47,7 @@ library
       ConstraintKinds
       DataKinds
       ExplicitNamespaces
+      FlexibleContexts
       FlexibleInstances
       ImportQualifiedPost
       InstanceSigs
@@ -62,7 +63,6 @@ library
       MagicHash
       OverloadedLabels
       OverloadedRecordDot
-      DerivingStrategies
   ghc-options: -Wall -Wcompat -Wimplicit-prelude -Woperator-whitespace -Wprepositive-qualified-module -Wunused-packages -Wmissing-import-lists
   build-depends:
       base >=4.17 && <5
@@ -85,6 +85,7 @@ test-suite hs-pkg-config-test
       ConstraintKinds
       DataKinds
       ExplicitNamespaces
+      FlexibleContexts
       FlexibleInstances
       ImportQualifiedPost
       InstanceSigs
@@ -96,14 +97,16 @@ test-suite hs-pkg-config-test
       TypeApplications
       TypeFamilies
       TypeOperators
+      DeriveGeneric
+      DerivingStrategies
   other-extensions:
       MagicHash
       OverloadedLabels
       OverloadedRecordDot
-      DerivingStrategies
   ghc-options: -Wall -Wcompat -Wimplicit-prelude -Woperator-whitespace -Wprepositive-qualified-module -Wunused-packages -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       base >=4.17 && <5
+    , generic-lens >=1.1 && <3
     , overloaded-records
     , tagged >=0.8.7 && <1
     , tasty >=1.4 && <2

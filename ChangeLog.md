@@ -1,5 +1,40 @@
 # ChangeLog / ReleaseNotes
 
+This package uses [Haskell Package Versioning Policy (PVP)][PVP].
+
+
+## Version 1.0.1.0
+
+*   Introduces the following functions in `Data.OverloadedLabels` module:
+
+    ```haskell
+    asLens
+        :: forall s t a b f label
+        .  (Functor f, IsLabel label ((a -> f b) -> s -> f t))
+        => Label label
+        -> ((a -> f b) -> s -> f t)
+    ```
+
+    ```haskell
+    asLens'
+        :: forall s a f label
+        .  (Functor f, IsLabel label ((a -> f a) -> s -> f s))
+        => Label label
+        -> ((a -> f a) -> s -> f s)
+    ```
+
+    ```haskell
+    sameLabelAs
+        :: forall {k} (t :: k -> Type) (proxy :: k -> Type) (label :: k)
+        .  t label -> proxy label -> t label
+    ```
+
+    ```haskell
+    field :: forall r a label. HasField label r a => Label label -> r -> a
+    ```
+
+*   Documentation improvements.
+
 
 ## Version 1.0.0.0
 
@@ -123,3 +158,7 @@
 [Hackage]:
   http://hackage.haskell.org/
   "HackageDB (or just Hackage) is a collection of releases of Haskell packages."
+
+[PVP]:
+  https://pvp.haskell.org/
+  "Haskell Package Versioning Policy"

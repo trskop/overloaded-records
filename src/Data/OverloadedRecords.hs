@@ -113,7 +113,7 @@ type (:::) = '(,)
 --     }
 -- @
 --
--- === __Examples:__
+-- === __Usage examples:__
 --
 -- @
 -- toTriplet
@@ -122,6 +122,12 @@ type (:::) = '(,)
 --     -> (a, a, a)
 -- toTriplet r = (r.x, r.y, r.z)
 -- @
+--
+-- >>> data V3 a = V3 {x :: a, y :: a, z :: a}
+-- >>> toTriplet (V3 1 2 3 :: V3 Int)
+-- (1,2,3)
+--
+-- @since 1.0.0.0
 type HasFields :: Type -> [(k, Type)] -> Constraint
 type family HasFields r ctx where
     HasFields r ('(field, a) ': xs) = (HasField field r a, HasFields r xs)
