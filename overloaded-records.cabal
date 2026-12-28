@@ -36,8 +36,10 @@ flag pedantic
 
 library
   exposed-modules:
+      Data.Label
       Data.OverloadedLabels
       Data.OverloadedRecords
+      Data.Record
   other-modules:
       Paths_overloaded_records
   hs-source-dirs:
@@ -75,8 +77,8 @@ test-suite hs-pkg-config-test
   type: exitcode-stdio-1.0
   main-is: unit-tests.hs
   other-modules:
-      Tests.Data.OverloadedLabels
-      Tests.Data.OverloadedRecords
+      Tests.Data.Label
+      Tests.Data.Record
       Paths_overloaded_records
   hs-source-dirs:
       test

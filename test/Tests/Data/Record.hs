@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 -- |
--- Module:      Tests.Data.OverloadedRecords
--- Description: Unit tests for Data.OverloadedRecords module
+-- Module:      $HEADER$
+-- Description: Unit tests for Data.Record module
 -- Copyright:   (c) 2026 Peter Trško
 -- License:     BSD3
 --
@@ -9,8 +9,8 @@
 -- Stability:   experimental
 -- Portability: GHC specific language extensions.
 --
--- __TL;DR__ Unit tests for "Data.OverloadedRecords" module.
-module Tests.Data.OverloadedRecords
+-- __TL;DR__: Unit tests for "Data.Record" module.
+module Tests.Data.Record
     ( tests
     )
   where
@@ -20,7 +20,7 @@ import Data.Word (Word, )
 import Test.Tasty (TestTree, )
 import Test.Tasty.HUnit ((@?=), testCase, )
 
-import Data.OverloadedRecords
+import Data.Record
 
 
 -- Notes: A lot of these unit tests are actually also checking if code compiles

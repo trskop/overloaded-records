@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog][], and this project adheres to
 
 _Currently unreleased changes, do not rely on current version number._
 
+### Changed
+
+*   Deprecating `Data.OverloadedLabels` module in favour of `Data.Label`.
+    (**breaking change**)
+
+*   Deprecating `Data.OverloadedRecords` module in favour of `Data.Record`.
+    (**breaking change**)
+
 
 ## [1.0.1.0][] - 2026-11-29
 
@@ -72,7 +80,7 @@ _Close to full rewrite. Not uploaded to [Hackage][]._
 
 ## [0.4.2.0][] - 2016-08-17
 
-_Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
+_Uploaded to [Hackage][] as [overloaded-records][]._
 
 *   `Rec` instances for `Eq1`, `Ord1`, `Show1`, `Eq`, `Ord`, and `Show`.
     Instances for `Eq1`, `Ord1` and `Show1` are available only with
@@ -112,7 +120,7 @@ _Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
 
 ## 0.4.1.0 - 2016-04-03
 
-_Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
+_Uploaded to [Hackage][] as [overloaded-records][]._
 
 ### Added
 
@@ -132,7 +140,7 @@ _Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
 
 ## 0.4.0.0 - 2016-04-01
 
-_Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
+_Uploaded to [Hackage][] as [overloaded-records][]._
 
 ### Added
 
@@ -182,7 +190,7 @@ _Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
 
 ## 0.3.0.0 - 2016-03-02
 
-_Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
+_Uploaded to [Hackage][] as [overloaded-records][]._
 
 ### Added
 
@@ -203,7 +211,7 @@ _Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
 
 ## 0.2.0.0 - 2016-03-01
 
-_Uploaded to [Hackage][] Uploaded to [Hackage][] as [overloaded-records][]._
+_Uploaded to [Hackage][] as [overloaded-records][]._
 
 ### Added
 

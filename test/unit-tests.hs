@@ -7,7 +7,7 @@
 -- Stability:   experimental
 -- Portability: GHC specific language extensions.
 --
--- __TL;DR__ Unit tests for @overloaded-records@ package.
+-- __TL;DR__: Unit tests for @overloaded-records@ package.
 module Main
     ( main
     )
@@ -17,19 +17,19 @@ import System.IO (IO, )
 
 import Test.Tasty (TestTree, defaultMain, testGroup, )
 
-import Tests.Data.OverloadedLabels qualified (tests)
-import Tests.Data.OverloadedRecords qualified (tests)
+import Tests.Data.Label qualified (tests)
+import Tests.Data.Record qualified (tests)
 
 
 main :: IO ()
-main = defaultMain (testGroup "Tests.Data" tests)
+main = defaultMain (testGroup "Tests" tests)
 
 tests :: [TestTree]
 tests =
-    [ testGroup "OverloadedLabels"
-        Tests.Data.OverloadedLabels.tests
+    [ testGroup "Data.Label"
+        Tests.Data.Label.tests
 
-    , testGroup "OverloadedRecords"
-        Tests.Data.OverloadedRecords.tests
+    , testGroup "Data.Record"
+        Tests.Data.Record.tests
 
     ]
