@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wno-missing-import-lists #-}
 -- |
 -- Module:       $HEADER$
--- Description:  Overloaded labels
+-- Description:  (DEPRECATED) Overloaded labels
 -- Copyright:    (c) 2016, 2026 Peter Trško
 -- License:      BSD3
 --

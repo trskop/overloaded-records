@@ -10,6 +10,16 @@ The format is based on [Keep a Changelog][], and this project adheres to
 
 _Currently unreleased changes, do not rely on current version number._
 
+### Added
+
+*   Smart constructor for `Label` values:
+
+    ```haskell
+    label :: Label label
+    ```
+
+    See also changes below for more information.
+
 ### Changed
 
 *   Deprecating `Data.OverloadedLabels` module in favour of `Data.Label`.
@@ -17,6 +27,11 @@ _Currently unreleased changes, do not rely on current version number._
 
 *   Deprecating `Data.OverloadedRecords` module in favour of `Data.Record`.
     (**breaking change**)
+
+*   Original `label` function was renamed to `asLabel` so that the original
+    name can be reused. (**breaking change**)
+
+*   Documentation improvements.
 
 
 ## [1.0.1.0][] - 2026-11-29
@@ -254,6 +269,7 @@ _First public release. Uploaded to [Hackage][] as [overloaded-records][]._
   "overloaded-records package on Hackage"
 
 [Unreleased]: https://github.com/trskop/overloaded-records/compare/1.0.1.0...HEAD
+[1.1.0.0]: https://github.com/trskop/overloaded-records/compare/1.0.1.0...1.1.0.0
 [1.0.1.0]: https://github.com/trskop/overloaded-records/compare/1.0.0.0...1.0.1.0
 [1.0.0.0]: https://github.com/trskop/overloaded-records/compare/0.4.2.0...1.0.0.0
 [0.4.2.0]: https://github.com/trskop/overloaded-records/compare/0.4.1.0...0.4.2.0

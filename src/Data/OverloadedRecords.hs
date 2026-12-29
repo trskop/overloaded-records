@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -Wno-missing-import-lists #-}
 -- |
 -- Module:       $HEADER$
--- Description:  Overloaded records and overloaded record dot
+-- Description:  (DEPRECATED) Overloaded records and overloaded record dot
 -- Copyright:    (c) 2016, 2024-2026 Peter Trško
 -- License:      BSD3
 --

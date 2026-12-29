@@ -10,20 +10,18 @@
 -- Portability:  GHC specific language extensions.
 --
 -- __TL;DR__: Overloaded labels.
+--
+-- @since 1.1.0.0
 module Data.Label
     (
     -- $top-level
-
-    -- * See also
-    -- $see-also
-
-    -- * Overloaded labels
       IsLabel(..)
     , fromLabel'
 
     -- * First-class label value
     , Label(..)
     , label
+    , asLabel
     , asProxy
     , showsLabel
     , labelToString
@@ -44,8 +42,14 @@ module Data.Label
     -- $overloaded-records
     , field
 
+    -- * Rebindable syntax
+    -- $rebindable-syntax
+
     -- * Compatibility
     -- $compatibility
+
+    -- * See also
+    -- $see-also
     )
   where
 
@@ -75,78 +79,21 @@ import Data.Tagged (Tagged(Tagged), )
 -- #top-level#
 --
 -- `IsLabel` type class is defined in "GHC.OverloadedLabels" (@base ≥4.10@) and
--- is part of the plumbing of @OverloadedLabels@ language extension.
+-- is part of the plumbing of [@OverloadedLabels@ language extension
+-- ](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_labels.html).
 --
--- When @OverloadedLabels@ language extension is enabled, GHC recognises so
--- called /overloaded label syntax/ @#label@. Each such occurrence is then
--- desugared into:
+-- When [@OverloadedLabels@ language extension
+-- ](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_labels.html)
+-- is enabled, GHC recognises so called /overloaded label syntax/ @#label@.
+-- Each such occurrence is then desugared into:
 --
 -- @
 -- `fromLabel` \@\"label\" :: `IsLabel` \"label\" a => a
 -- @
 --
--- Note that if @RebindableSyntax@ language extension is enabled, the
--- desugaring of overloaded label syntax will make use of whatever @fromLabel@
--- is in scope.
-
--- ----------------------------------------------------------------------------
-
--- $see-also
---
--- #see-also#
---
--- * [GHC User’s Guide: 6.9.8. Overloaded labels
---   ](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_labels.html)
---
--- * [GHC Proposals: Overloaded Record Fields
---   ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0023-overloaded-record-fields.rst)
---
--- * [GHC Proposals: Unrestricted Overloaded Labels
---   ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0170-unrestricted-overloadedlabels.rst)
---
--- * [GHC Wiki: overloaded labels
---   ](https://gitlab.haskell.org/ghc/ghc/-/wikis/records/overloaded-record-fields/overloaded-labels)
-
--- ----------------------------------------------------------------------------
-
--- $compatibility
---
--- #compatibility#
---
--- == IsLabel type class
---
--- "GHC.OverloadedLabels" module as well as `IsLabel` type class were first
--- introduced in @base 4.9@, however, the definition changed in @base 4.10@.
--- The old definition was as follows:
---
--- @
--- class IsLabel x a where
---     fromLabel :: `Proxy#` x -> a
--- @
---
--- #compatibility-syntax#
---
--- == Overloaded labels syntax
---
--- More permissive use of @OverloadedLabels@ is available since GHC 9.6, any
--- non-empty double quoted string can be used as a label. The restriction that
--- the label must be a valid identifier has also been lifted.
---
--- Examples of newly allowed syntax:
---
--- [Leading capital letters]:
---     @\#Foo@ equivalant to @`fromLabel` \@\"Foo\"@
---
--- [Numeric characters]:
---     @\#3.14@ equivalent to @`fromLabel` \@\"3.14\"@
---
--- [Arbitrary strings]:
---     @\#\"Hello, World!\"@ equivalent to @`fromLabel` \@\"Hello, World!\"@
---
--- For more information see [GHC proposal /Unrestricted Overloaded Labels/
--- ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0170-unrestricted-overloadedlabels.rst).
-
--- ----------------------------------------------------------------------------
+-- For more information regarding this functionality see documentation of
+-- [@OverloadedLabels@ language extension
+-- ](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_labels.html).
 
 -- | Same as `fromLabel`, but takes an explicit @label@ value as an argument.
 --
@@ -158,17 +105,49 @@ fromLabel' = \_ -> fromLabel @label
 --
 -- One of the main purposes of this is to be able to:
 --
--- * delay selection of `IsLabel` instance by producing `Label` value that can
---   later be reapplied using functions like `unLabel` and
+-- * Delay selection of `IsLabel` instance by producing `Label` value that can
+--   later be reapplied using functions like `unLabel`, and
 --
--- * to be able to define `Label` instances to avoid using `IsLabel` directly
---   when it would interfere with existing instances.
+-- * to avoid using `IsLabel` directly when it would interfere with existing
+--   instances or prevent other valid and sensible instances to be defined.
 --
--- /Overloaded labels syntax/ can be used to construct values of `Label`:
+-- To construct values of `Label` one of the following ways can be used:
 --
--- @
--- `label` \#label :: `Label`
--- @
+-- *   Using `label` smart constructor with explicit type signature or using
+--     [TypeApplications
+--     ](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/type_applications.html).
+--     For example:
+--
+--     @
+--     `label` :: `Label` \"label\"
+--     @
+--
+--     @
+--     `label` @\"label\"
+--     @
+--
+-- *   Using /overloaded label syntax/ with explicit type signature. For
+--     example:
+--
+--     @
+--     \#label :: `Label` \"label\"
+--     @
+--
+-- *   Using /overloaded label syntax/ in context where `Label` is implied by
+--     context. For example:
+--
+--     @
+--     `asLabel` \#label
+--     @
+--
+-- *   Using `sameLabelAs` to \"copy\" type-level label value from another
+--     type. For example:
+--
+--     @
+--     `label` \``sameLabelAs`\` `Proxy` \"label\"
+--     @
+--
+-- *   etc.
 --
 -- === Notes:
 --
@@ -180,21 +159,29 @@ fromLabel' = \_ -> fromLabel @label
 -- @since 0.4.2.0
 data Label (label :: Symbol)
     = Label (Proxy# label)
-    -- ^ Construct a `Label` by providing a corresponding unboxed proxy value
+    -- ^ Construct a `MkLabel` by providing a corresponding unboxed proxy value
     -- (`Proxy#`).
     --
     -- __Notes:__
     --
-    -- The reason for using `Proxy#` is that original implementation of
-    -- `fromLabel` used it. While there is no reason not to change it, the
-    -- decision on that was delayed for now. See also compatibility section in
-    -- "Data.Label#compatibility" for details.
+    -- *   The reason for using `Proxy#` is that original implementation of
+    --     `fromLabel` used it. While there is no reason not to change it, the
+    --     decision on that was delayed for now. See also the /Compatibility/
+    --     section in "Data.Label#compatibility" for details.
     --
-    -- __WARNING__:
+    -- *   `Proxy#` is unboxed and has no runtime representation, making its
+    --     use totally free. In other words, this is as if `Label` was defined
+    --     as:
+    --
+    --     @
+    --     data `Label` = `Label`
+    --     @
+    --
+    -- __WARNING:__
     --
     -- Data constructor __may be changed or hidden in the future.__ Please,
-    -- use /overloaded label syntax/ to construct `Label` values instead of
-    -- using the data constructor directly.
+    -- use `label` smart constructor or /overloaded label syntax/ to construct
+    -- `Label` values instead of using the data constructor directly.
 
 -- | @since 1.0.0.0
 instance Eq (Label label) where
@@ -260,30 +247,55 @@ labelToString
     => Label label -> s
 labelToString (Label proxy) = fromString (symbolVal' proxy)
 
+-- | Smart constructor for `Label` values.
+--
+-- @
+-- `label` @\"foo\" :: `Label` \"foo\"
+-- @
+--
+-- @
+-- `label` \``sameLabelAs`\` `Proxy` @\"foo\" :: `Label` \"foo\"
+-- @
+--
+-- === Notes:
+--
+-- *   Definition with the same name was introduced in version @1.0.0.0@ and
+--     significantly changed in version @1.1.0.0@.
+--
+-- === __Usage examples:__
+--
+-- >>> :set -XTypeApplications
+-- >>> label @"foo"
+-- #foo
+-- >>> label `sameLabelAs` Proxy @"foo"
+-- #foo
+--
+-- @since 1.1.0.0
+label :: forall label. Label label
+label = Label proxy#
+
 -- | Type restricted identity function for `Label`. Its main use case is to be
 -- used as a constructor by selecting `IsLabel` instance for `Label` type
 -- without needing to use type annotations or type applications. For example:
 --
 -- @
--- label \#label :: `Label` \"label\"
+-- `asLabel` \#label :: `Label` \"label\"
 -- @
 --
 -- === __Usage examples:__
 --
 -- >>> :set -XOverloadedLabels
--- >>> :type label #foo
--- label #foo :: Label "foo"
--- >>> label #foo
+-- >>> :type asLabel #foo
+-- asLabel #foo :: Label "foo"
+-- >>> asLabel #foo
 -- #foo
---
--- @since 1.0.0.0
-label :: Label label -> Label label
-label = id
+asLabel :: Label label -> Label label
+asLabel = id
 
 -- | Convert `Label` value to a `Proxy` value.
 --
 -- @
--- asProxy \#label :: `Proxy` \"label\"
+-- `asProxy` \#label :: `Proxy` \"label\"
 -- @
 --
 -- === Properties:
@@ -291,7 +303,7 @@ label = id
 -- Alternatively the following can be used instead of @asProxy@:
 --
 -- @
--- `Proxy` \``sameLabelAs`\` `label` \#foo :: `Proxy` \"foo\"
+-- `Proxy` \``sameLabelAs`\` `asLabel` \#foo :: `Proxy` \"foo\"
 -- @
 --
 -- === Notes:
@@ -342,18 +354,23 @@ unLabelWith _ = \f -> f (Proxy @label)
 unLabelWith' :: forall r label. Label label -> (Proxy# label -> r) -> r
 unLabelWith' (Label proxy) = \f -> f proxy
 
--- | Type-restricted version of the `const` function.
+-- | Type-restricted version of the `const` function specialised for
+-- \"copying\" type-level argument.
 --
 -- Usually used as an infix operator (@x \``sameLabelAs`\` l@) and its type
 -- will force the type-level tag of the first argument (@x@ variable) to have
 -- the same type as the type-level tag of the second argument (@l@ variable).
 --
 -- @
--- `Proxy` \`sameLabelAs\` `label` \#foo :: `Proxy` \"foo\"
+-- `label` \`sameLabelAs\` `Proxy` \"foo\" :: `Label` \"foo\"
 -- @
 --
 -- @
--- `Data.Functor.Const.Const` () \`sameLabelAs\` `label` \#foo :: `Data.Functor.Const.Const` () \"foo\"
+-- `Proxy` \`sameLabelAs\` `asLabel` \#foo :: `Proxy` \"foo\"
+-- @
+--
+-- @
+-- `Data.Functor.Const.Const` () \`sameLabelAs\` `asLabel` \#foo :: `Data.Functor.Const.Const` () \"foo\"
 -- @
 --
 -- === Notes:
@@ -365,7 +382,7 @@ unLabelWith' (Label proxy) = \f -> f proxy
 -- forall (t :: `Symbol` -> `Type`) (label :: `Symbol`). t label -> `Label` label -> t label
 -- @
 --
--- === See also:
+-- === __See also:__
 --
 -- * @`Data.Proxy.asProxyTypeOf` :: a -> proxy a -> a@
 --
@@ -382,7 +399,7 @@ sameLabelAs = const
 -- type.
 --
 -- @
--- tagged \#label :: `IsLabel` \"label\" a => `Tagged` \"label\" a
+-- `tagged` \#label :: `IsLabel` \"label\" a => `Tagged` \"label\" a
 -- @
 --
 -- === __Usage examples:__
@@ -407,8 +424,8 @@ tagged = Tagged . unLabel
 -- === Properties:
 --
 -- @
--- `Data.Tuple.fst` `.` named ≡ `labelToString`
--- `Data.Tuple.snd` `.` named ≡ `fromLabel`
+-- `Data.Tuple.fst` `.` `named` ≡ `labelToString`
+-- `Data.Tuple.snd` `.` `named` ≡ `fromLabel`
 -- @
 --
 -- === __Usage examples:__
@@ -519,7 +536,7 @@ asLens = unLabel
 -- change upon setting a value. For more details see documentation of `asLens`
 -- as everything mentioned there applies here as well.
 --
--- === Alternatives:
+-- === __Alternatives:__
 --
 -- [@lens@ package](https://hackage.haskell.org/package/lens) provides few
 -- functions for this purpose:
@@ -606,11 +623,11 @@ asLens' = unLabel
 -- done without introducing a very troublesome instance:
 --
 -- @
--- {-\# OPTIONS_GHC -Wno-orphans \#-}
+-- {-\# OPTIONS_GHC [-Wno-orphans](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/using-warnings.html#ghc-flag-Worphans) \#-}
 --
 -- -- This instance is intentionally not provided by either by base or this
--- -- package as it would make it make it harder for other libraries to provide
--- -- similar instances.
+-- -- package as it would make it harder for other libraries to provide similar
+-- -- instances.
 -- --
 -- -- It's here to illustrate the point mentioned above this code block.
 -- instance `HasField` label r a => `IsLabel` label (r -> a) where
@@ -644,3 +661,70 @@ asLens' = unLabel
 -- @since 1.0.1.0
 field :: forall r a label. HasField label r a => Label label -> r -> a
 field = \_ -> getField @label
+
+-- ----------------------------------------------------------------------------
+
+-- $rebindable-syntax
+--
+-- #rebindable-syntax#
+--
+-- Note that if @RebindableSyntax@ language extension is enabled, the
+-- desugaring of overloaded label syntax will make use of whatever @fromLabel@
+-- is in scope.
+
+-- ----------------------------------------------------------------------------
+
+-- $compatibility
+--
+-- #compatibility#
+--
+-- == IsLabel type class
+--
+-- "GHC.OverloadedLabels" module as well as `IsLabel` type class were first
+-- introduced in @base 4.9@, however, the definition changed in @base 4.10@.
+-- The old definition was as follows:
+--
+-- @
+-- class IsLabel x a where
+--     fromLabel :: `Proxy#` x -> a
+-- @
+--
+-- #compatibility-syntax#
+--
+-- == Overloaded labels syntax
+--
+-- More permissive use of @OverloadedLabels@ is available since GHC 9.6, any
+-- non-empty double quoted string can be used as a label. The restriction that
+-- the label must be a valid identifier has also been lifted.
+--
+-- Examples of newly allowed syntax:
+--
+-- [Leading capital letters]:
+--     @\#Foo@ equivalant to @`fromLabel` \@\"Foo\"@
+--
+-- [Numeric characters]:
+--     @\#3.14@ equivalent to @`fromLabel` \@\"3.14\"@
+--
+-- [Arbitrary strings]:
+--     @\#\"Hello, World!\"@ equivalent to @`fromLabel` \@\"Hello, World!\"@
+--
+-- For more information see [GHC proposal /Unrestricted Overloaded Labels/
+-- ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0170-unrestricted-overloadedlabels.rst).
+
+-- ----------------------------------------------------------------------------
+
+-- $see-also
+--
+-- #see-also#
+--
+-- * [GHC User’s Guide: 6.9.8. Overloaded labels
+--   ](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_labels.html)
+--
+-- * [GHC Proposals: Overloaded Record Fields
+--   ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0023-overloaded-record-fields.rst)
+--
+-- * [GHC Proposals: Unrestricted Overloaded Labels
+--   ](https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0170-unrestricted-overloadedlabels.rst)
+--
+-- * [GHC Wiki: overloaded labels
+--   ](https://gitlab.haskell.org/ghc/ghc/-/wikis/records/overloaded-record-fields/overloaded-labels)
