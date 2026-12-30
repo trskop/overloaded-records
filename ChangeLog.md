@@ -6,9 +6,9 @@ The format is based on [Keep a Changelog][], and this project adheres to
 [Haskell Package Versioning Policy (PVP)][PVP].
 
 
-## [Unreleased][]
+## [1.1.0.0][] - 2026-12-30
 
-_Currently unreleased changes, do not rely on current version number._
+_Uploaded to [Hackage][] as [overloaded-records][]._
 
 ### Added
 
@@ -35,6 +35,8 @@ _Currently unreleased changes, do not rely on current version number._
 
 
 ## [1.0.1.0][] - 2026-11-29
+
+_Not uploaded to [Hackage][]._
 
 ### Added
 
@@ -268,7 +270,7 @@ _First public release. Uploaded to [Hackage][] as [overloaded-records][]._
   http://hackage.haskell.org/package/overloaded-records
   "overloaded-records package on Hackage"
 
-[Unreleased]: https://github.com/trskop/overloaded-records/compare/1.0.1.0...HEAD
+[Unreleased]: https://github.com/trskop/overloaded-records/compare/1.1.0.0...HEAD
 [1.1.0.0]: https://github.com/trskop/overloaded-records/compare/1.0.1.0...1.1.0.0
 [1.0.1.0]: https://github.com/trskop/overloaded-records/compare/1.0.0.0...1.0.1.0
 [1.0.0.0]: https://github.com/trskop/overloaded-records/compare/0.4.2.0...1.0.0.0
