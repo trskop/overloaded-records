@@ -1,7 +1,6 @@
 name: &this overloaded-records
 version: "1.1.0.0"
-synopsis: |
-  Overloaded records and overloaded labels based on current GHC functionality.
+synopsis: Overloaded records and overloaded labels
 description: |
   Overloaded records and overloaded labels based on current GHC functionality,
   namely @OverloadedRecordDot@ and @OverloadedLabels@ language extensions.

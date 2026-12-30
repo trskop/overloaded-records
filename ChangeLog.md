@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog][], and this project adheres to
 [Haskell Package Versioning Policy (PVP)][PVP].
 
 
+## [Unreleased][]
+
+_Currently unreleased changes, do not rely on current version number._
+
+
 ## [1.1.0.0][] - 2026-12-30
 
 _Uploaded to [Hackage][] as [overloaded-records][]._
