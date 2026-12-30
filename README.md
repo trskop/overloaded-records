@@ -8,7 +8,8 @@
 ## Description
 
 Overloaded records and overloaded labels based on current GHC functionality,
-namely `OverloadedRecordDot` and `OverloadedLabels` language extensions.
+namely [`OverloadedRecordDot`][OverloadedRecordDot] and [`OverloadedLabels`
+][OverloadedLabels] language extensions.
 
 Its design is intentionally conservative to avoid future compatibility issues.
 
@@ -79,3 +80,10 @@ afraid to contact author using GitHub or by e-mail.
 [tl;dr Legal: BSD3]:
   https://tldrlegal.com/license/bsd-3-clause-license-%28revised%29
   "BSD 3-Clause License (Revised)"
+
+[OverloadedLabels]:
+  https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_labels.html
+  "OverloadedLabels GHC language extension"
+[OverloadedRecordDot]:
+  https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/overloaded_record_dot.html
+  "OverloadedRecordDot GHC language extension"

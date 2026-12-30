@@ -6,16 +6,15 @@ description: |
   Overloaded records and overloaded labels based on current GHC functionality,
   namely @OverloadedRecordDot@ and @OverloadedLabels@ language extensions.
 
-  For usage examples see "Data.OverloadedRecords" and "Data.OverloadedLabels"
-  modules.
+  For usage examples see "Data.Record" and "Data.Label" modules.
 
-github: trskop/hs-pkg-config
+github: trskop/overloaded-records
 license: BSD3
 license-file: LICENSE
 author: Peter Trško
 maintainer: peter.trsko@gmail.com
 copyright: (c) 2014, 2017, 2024-2026 Peter Trško
-category: Data, Development
+category: Data
 
 extra-source-files:
   - ChangeLog.md
@@ -95,7 +94,7 @@ library:
     - "-Wmissing-import-lists" # GHC ≥7.0
 
 tests:
-  hs-pkg-config-test:
+  overloaded-records-unit-test:
     source-dirs: test
     main: unit-tests.hs
 

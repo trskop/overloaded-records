@@ -10,11 +10,10 @@ synopsis:       Overloaded records and overloaded labels based on current GHC fu
 description:    Overloaded records and overloaded labels based on current GHC functionality,
                 namely @OverloadedRecordDot@ and @OverloadedLabels@ language extensions.
                 .
-                For usage examples see "Data.OverloadedRecords" and "Data.OverloadedLabels"
-                modules.
-category:       Data, Development
-homepage:       https://github.com/trskop/hs-pkg-config#readme
-bug-reports:    https://github.com/trskop/hs-pkg-config/issues
+                For usage examples see "Data.Record" and "Data.Label" modules.
+category:       Data
+homepage:       https://github.com/trskop/overloaded-records#readme
+bug-reports:    https://github.com/trskop/overloaded-records/issues
 author:         Peter Trško
 maintainer:     peter.trsko@gmail.com
 copyright:      (c) 2014, 2017, 2024-2026 Peter Trško
@@ -27,7 +26,7 @@ extra-source-files:
 
 source-repository head
   type: git
-  location: https://github.com/trskop/hs-pkg-config
+  location: https://github.com/trskop/overloaded-records
 
 flag pedantic
   description: Turn on additional warning flags
@@ -73,7 +72,7 @@ library
   if flag(pedantic)
     ghc-options: -Werror
 
-test-suite hs-pkg-config-test
+test-suite overloaded-records-unit-test
   type: exitcode-stdio-1.0
   main-is: unit-tests.hs
   other-modules:
